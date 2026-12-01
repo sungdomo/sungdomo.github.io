@@ -20,7 +20,7 @@ const featuredExperience = experienceItems.slice(0, 4);
 ---
 
 <BaseLayout
-  title={`${profile.name} — Advisor at Samsung Electronics & Adjunct Professor at Dongguk University`}
+  title={`${profile.name} — ${profile.headline}`}
   description={profile.tagline}
   currentPath="/"
 >
@@ -35,12 +35,16 @@ const featuredExperience = experienceItems.slice(0, 4);
           <li class="affiliation-item">
             <span class="role-badge">{aff.role}</span>
             <span>
-              {aff.departmentUrl ? (
-                <a href={aff.departmentUrl} target="_blank" rel="noopener noreferrer">{aff.department}</a>
-              ) : (
-                aff.department
+              {aff.department && (
+                <>
+                  {aff.departmentUrl ? (
+                    <a href={aff.departmentUrl} target="_blank" rel="noopener noreferrer">{aff.department}</a>
+                  ) : (
+                    aff.department
+                  )}
+                  {', '}
+                </>
               )}
-              {', '}
               <a href={aff.organizationUrl} target="_blank" rel="noopener noreferrer">
                 {aff.organization}
               </a>
@@ -151,7 +155,7 @@ const featuredExperience = experienceItems.slice(0, 4);
             </div>
             <span class="timeline-period">{exp.period}</span>
           </div>
-          <div class="timeline-meta">{exp.department} · {exp.location}</div>
+          <div class="timeline-meta">{exp.department ? `${exp.department} · ${exp.location}` : exp.location}</div>
         </li>
       ))}
     </ul>

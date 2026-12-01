@@ -34,7 +34,7 @@ const personJsonLd = {
     '@type': 'Organization',
     name: aff.organization,
     url: aff.organizationUrl,
-    department: aff.department,
+    ...(aff.department ? { department: aff.department } : {}),
   })),
   alumniOf: Array.from(
     new Map(

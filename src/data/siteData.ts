@@ -17,7 +17,7 @@ export interface ExperienceItem {
   company: string;
   companyUrl?: string;
   position: string;
-  department: string;
+  department?: string;
   location: string;
   period: string;
   startDate: string;
@@ -72,20 +72,20 @@ export const profile = {
   name: 'Sungdo Moon',
   firstName: 'Sungdo',
   lastName: 'Moon',
-  headline: 'Advisor at Samsung Electronics MX & Adjunct Professor at Dongguk University',
+  headline: 'EVP at PERSEUS Co., Ltd. & Adjunct Professor at Dongguk University',
   tagline:
-    'Technology executive, researcher, and educator specializing in On-Device AI, Android Systems, Mobile Platform Architecture, and Optimizing & Parallelizing Compilers.',
+    'Technology executive, researcher, and educator specializing in on-device AI, Android Systems, Mobile Platform Architecture, and Optimizing & Parallelizing Compilers.',
   bio:
-    'With over 25 years across industry and academia, I led Android system software, platform engineering, and On-Device AI architecture for global Galaxy flagships as Corporate EVP and Head of the System R&D Team at Samsung Electronics MX. Earlier in my career, I architected the SYZYGY scalable cross-module interprocedural optimization (IPO) framework for HP-UX Itanium compilers at Hewlett-Packard after earning my PhD in Computer Science from USC.',
+    'With over 25 years across industry and academia, I led Android system software, platform engineering, and on-device AI architecture for global Galaxy flagships as Corporate EVP and Head of the System R&D Team at Samsung Electronics MX. Earlier in my career, I architected the SYZYGY scalable cross-module interprocedural optimization (IPO) framework for HP-UX Itanium compilers at Hewlett-Packard after earning my PhD in Computer Science from USC.',
   email: 'sungdo.moon@gmail.com',
   location: 'Bundang-gu, Seongnam-si, Gyeonggi-do, Republic of Korea',
   avatar: '/images/prof_pic.png',
   currentAffiliations: [
     {
-      role: 'Advisor',
-      department: 'MX (Mobile eXperience)',
-      organization: 'Samsung Electronics',
-      organizationUrl: 'https://www.samsung.com/',
+      role: 'EVP',
+      department: 'S/W R&D',
+      organization: 'PERSEUS Co., Ltd.',
+      organizationUrl: 'https://www.cyberperseus.com/',
       current: true,
     },
     {
@@ -105,7 +105,7 @@ export const profile = {
       organizationUrl: 'https://www.samsung.com/',
     },
     {
-      role: 'SW Engineer',
+      role: 'Software Engineer',
       department: 'Java, Compilers & Tools Lab',
       organization: 'Hewlett-Packard Company',
       organizationUrl: 'https://www.hpe.com/',
@@ -126,7 +126,7 @@ export const profile = {
     },
   ] satisfies Affiliation[],
   expertise: [
-    'On-Device AI & Mobile Intelligence',
+    'On-device AI & Mobile Intelligence',
     'Android System & Platform Architecture',
     'Optimizing & Parallelizing Compilers',
     'Cross-Module Interprocedural Optimization (IPO)',
@@ -140,6 +140,11 @@ export const profile = {
 };
 
 export const newsItems: NewsItem[] = [
+  {
+    date: '2026-12-01',
+    displayDate: 'Dec 2026',
+    text: 'Joined PERSEUS Co., Ltd. as EVP.',
+  },
   {
     date: '2026-08-03',
     displayDate: 'Aug 2026',
@@ -158,6 +163,18 @@ export const newsItems: NewsItem[] = [
 ];
 
 export const experienceItems: ExperienceItem[] = [
+  {
+    company: 'PERSEUS Co., Ltd.',
+    companyUrl: 'https://www.cyberperseus.com/',
+    position: 'EVP',
+    department: 'S/W R&D',
+    location: 'Seoul, Korea',
+    period: 'Dec 2026 – Present',
+    startDate: '2026-12',
+    endDate: 'Present',
+    highlights: [],
+    current: true,
+  },
   {
     company: 'Dongguk University',
     companyUrl: 'https://sw.dongguk.edu/',
@@ -180,7 +197,6 @@ export const experienceItems: ExperienceItem[] = [
     startDate: '2024-12',
     endDate: '2026-11',
     highlights: ['Executive technical advisory for Mobile eXperience (MX) system software and AI architecture'],
-    current: true,
   },
   {
     company: 'Samsung Electronics',
@@ -191,13 +207,13 @@ export const experienceItems: ExperienceItem[] = [
     period: 'Dec 2021 – Nov 2024',
     startDate: '2021-12',
     endDate: '2024-11',
-    highlights: ['Led the System R&D Team for Galaxy flagship devices', 'Spearheaded On-Device AI software architecture and system optimization'],
+    highlights: ['Led the System R&D Team for Galaxy flagship devices', 'Spearheaded on-device AI software architecture and system optimization'],
   },
   {
     company: 'Samsung Electronics',
     companyUrl: 'https://www.samsung.com/',
     position: 'Corporate SVP',
-    department: 'MX Business Unit · System S/W R&D Team & CP R&D Team Lead',
+    department: 'MX Business Unit · System Software R&D Team & CP R&D Team Lead',
     location: 'Suwon, Korea',
     period: 'Dec 2020 – Nov 2021',
     startDate: '2020-12',
@@ -224,13 +240,13 @@ export const experienceItems: ExperienceItem[] = [
     period: 'Dec 2010 – Nov 2012',
     startDate: '2010-12',
     endDate: '2012-11',
-    highlights: ['System SW Task Force Lead for System LSI AP-based Galaxy S III, Galaxy S IV, and Galaxy Note'],
+    highlights: ['System Software Task Force Lead for S.LSI AP-based Galaxy S III, Galaxy S IV, and Galaxy Note'],
   },
   {
     company: 'Samsung Electronics',
     companyUrl: 'https://www.samsung.com/',
     position: 'Principal Engineer',
-    department: 'SW Center / DM Research / SAIT · Technical Research Lead',
+    department: 'Software Center / DM Research / SAIT · Technical Research Lead',
     location: 'Suwon, Korea',
     period: 'Aug 2007 – Nov 2010',
     startDate: '2007-08',
@@ -246,7 +262,7 @@ export const experienceItems: ExperienceItem[] = [
     period: 'Oct 2000 – Jul 2007',
     startDate: '2000-10',
     endDate: '2007-07',
-    highlights: ['Architected and developed HP-UX Itanium compilers and the SYZYGY scalable cross-module interprocedural optimization (IPO) framework'],
+    highlights: ['Architected and developed HLO (High-Level Optimizer) of HP-UX Itanium compilers and the SYZYGY scalable cross-module interprocedural optimization (IPO) framework'],
   },
 ];
 

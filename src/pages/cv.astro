@@ -11,7 +11,7 @@ import {
 
 <BaseLayout
   title={`Curriculum Vitae — ${profile.name}`}
-  description={`Curriculum Vitae of ${profile.name}: Advisor at Samsung Electronics MX, Adjunct Professor at Dongguk University, former Corporate EVP at Samsung Electronics, and USC Computer Science PhD.`}
+  description={`Curriculum Vitae of ${profile.name}: EVP at PERSEUS Co., Ltd., Adjunct Professor at Dongguk University, former Corporate EVP & Advisor at Samsung Electronics, and USC Computer Science PhD.`}
   currentPath="/cv/"
 >
   <header style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap;">
@@ -60,7 +60,7 @@ import {
             </div>
             <span class="timeline-period">{exp.period}</span>
           </div>
-          <div class="timeline-meta">{exp.department} · {exp.location}</div>
+          <div class="timeline-meta">{exp.department ? `${exp.department} · ${exp.location}` : exp.location}</div>
           {exp.highlights && exp.highlights.length > 0 && (
             <ul class="timeline-highlights">
               {exp.highlights.map((h) => (
