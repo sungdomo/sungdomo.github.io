@@ -1065,7 +1065,7 @@ h4 {
 
 .news-item {
   display: grid;
-  grid-template-columns: 6.25rem 1fr;
+  grid-template-columns: 7.75rem 1fr;
   gap: 0.85rem;
   align-items: baseline;
   font-size: 0.95rem;
@@ -1094,6 +1094,7 @@ h4 {
   text-box: trim-both cap alphabetic;
   display: inline-block;
   text-align: center;
+  white-space: nowrap;
 }
 
 /* Timeline / Cards (Experience & Education) */

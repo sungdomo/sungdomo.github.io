@@ -143,22 +143,22 @@ export const profile = {
 export const newsItems: NewsItem[] = [
   {
     date: '2026-12-01',
-    displayDate: 'Dec 2026',
+    displayDate: 'Dec 1, 2026',
     text: 'Joined PERSEUS Co., Ltd. as EVP.',
   },
   {
     date: '2026-08-03',
-    displayDate: 'Aug 2026',
+    displayDate: 'Aug 3, 2026',
     text: 'Started a new personal chapter.',
   },
   {
     date: '2025-03-01',
-    displayDate: 'Mar 2025',
+    displayDate: 'Mar 1, 2025',
     text: 'Appointed Adjunct Professor at Dongguk University.',
   },
   {
     date: '2024-12-01',
-    displayDate: 'Dec 2024',
+    displayDate: 'Dec 1, 2024',
     text: 'Transitioned to Advisor at Samsung Electronics MX Business Unit.',
   },
 ];
