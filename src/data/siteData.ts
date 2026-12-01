@@ -78,12 +78,13 @@ export const profile = {
   bio:
     'With over 25 years across industry and academia, I led Android system software, platform engineering, and on-device AI architecture for global Galaxy flagships as Corporate EVP and Head of the System R&D Team at Samsung Electronics MX. Earlier in my career, I architected the SYZYGY scalable cross-module interprocedural optimization (IPO) framework for HP-UX Itanium compilers at Hewlett-Packard after earning my PhD in Computer Science from USC.',
   email: 'sungdo.moon@gmail.com',
+  workEmail: 'sungdo.moon@cyberperseus.com',
   location: 'Bundang-gu, Seongnam-si, Gyeonggi-do, Republic of Korea',
   avatar: '/images/prof_pic.png',
   currentAffiliations: [
     {
       role: 'EVP',
-      department: 'S/W R&D',
+      department: 'Software R&D',
       organization: 'PERSEUS Co., Ltd.',
       organizationUrl: 'https://www.cyberperseus.com/',
       current: true,
@@ -148,17 +149,17 @@ export const newsItems: NewsItem[] = [
   {
     date: '2026-08-03',
     displayDate: 'Aug 2026',
-    text: 'Started something new.',
+    text: 'Started a new personal chapter.',
   },
   {
     date: '2025-03-01',
     displayDate: 'Mar 2025',
-    text: 'Appointed as an Adjunct Professor at Dongguk University.',
+    text: 'Appointed Adjunct Professor at Dongguk University.',
   },
   {
-    date: '2025-01-01',
-    displayDate: 'Jan 2025',
-    text: 'A new start — transitioned to Advisor role at Samsung Electronics MX Business Unit.',
+    date: '2024-12-01',
+    displayDate: 'Dec 2024',
+    text: 'Transitioned to Advisor at Samsung Electronics MX Business Unit.',
   },
 ];
 
@@ -167,7 +168,7 @@ export const experienceItems: ExperienceItem[] = [
     company: 'PERSEUS Co., Ltd.',
     companyUrl: 'https://www.cyberperseus.com/',
     position: 'EVP',
-    department: 'S/W R&D',
+    department: 'Software R&D',
     location: 'Seoul, Korea',
     period: 'Dec 2026 – Present',
     startDate: '2026-12',
@@ -262,7 +263,10 @@ export const experienceItems: ExperienceItem[] = [
     period: 'Oct 2000 – Jul 2007',
     startDate: '2000-10',
     endDate: '2007-07',
-    highlights: ['Architected and developed HLO (High-Level Optimizer) of HP-UX Itanium compilers and the SYZYGY scalable cross-module interprocedural optimization (IPO) framework'],
+    highlights: [
+      'Architected and developed HLO (High-Level Optimizer) of HP-UX Itanium compilers',
+      'Architected and developed SYZYGY: scalable cross-module interprocedural optimization (IPO) framework',
+    ],
   },
 ];
 
@@ -666,7 +670,14 @@ export const publications: Publication[] = [
 
 export const socialLinks: SocialLink[] = [
   {
-    label: 'Email',
+    label: 'Work Email',
+    category: 'primary',
+    url: 'mailto:sungdo.moon@cyberperseus.com',
+    handle: 'sungdo.moon@cyberperseus.com',
+    icon: 'mail',
+  },
+  {
+    label: 'Personal Email',
     category: 'primary',
     url: 'mailto:sungdo.moon@gmail.com',
     handle: 'sungdo.moon@gmail.com',

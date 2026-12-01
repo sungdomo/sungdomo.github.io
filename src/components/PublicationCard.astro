@@ -94,51 +94,106 @@ const authorLinks: Record<string, string> = {
     <div class="pub-bibtex-wrap">
       <div class="pub-bibtex-bar">
         <span class="pub-bibtex-label">BibTeX Citation</span>
-        <button
-          type="button"
-          class="bibtex-copy-btn"
-          data-bibtex={pub.bibtex}
-          aria-label={`Copy BibTeX for ${pub.title}`}
-        >
-          <span class="copy-state-default">
-            <Icon name="copy" size={13} />
+        <span class="bibtex-copy-control">
+          <button
+            type="button"
+            class="bibtex-copy-btn"
+            {...({ command: '--copy', commandfor: `bibtex-code-${pub.id}` } as Record<string, string>)}
+          >
+            <span class="copy-icon-default" aria-hidden="true">
+              <Icon name="copy" size={13} />
+            </span>
+            <span class="copy-icon-copied" aria-hidden="true">
+              <Icon name="check" size={13} />
+            </span>
             <span>Copy BibTeX</span>
-          </span>
-          <span class="copy-state-copied" hidden>
-            <Icon name="check" size={13} />
-            <span>Copied!</span>
-          </span>
-        </button>
+            <span class="sr-only"> for {pub.title}</span>
+          </button>
+          <span class="bibtex-copy-status" role="status"></span>
+        </span>
       </div>
-      <pre><code>{pub.bibtex}</code></pre>
+      <pre><code id={`bibtex-code-${pub.id}`}>{pub.bibtex}</code></pre>
     </div>
   </div>
 </article>
 
 <script>
-  document.addEventListener('click', async (event) => {
-    const target = event.target as HTMLElement | null;
+  const copyTimers = new WeakMap<HTMLButtonElement, number>();
+  let lastCopyMessage = '';
 
-    const copyBtn = target?.closest<HTMLButtonElement>('.bibtex-copy-btn');
-    if (copyBtn) {
-      const bibtex = copyBtn.getAttribute('data-bibtex');
-      if (!bibtex) return;
-      try {
-        await navigator.clipboard.writeText(bibtex);
-        const defaultEl = copyBtn.querySelector<HTMLElement>('.copy-state-default');
-        const copiedEl = copyBtn.querySelector<HTMLElement>('.copy-state-copied');
-        copyBtn.classList.add('is-copied');
-        if (defaultEl) defaultEl.hidden = true;
-        if (copiedEl) copiedEl.hidden = false;
-        window.setTimeout(() => {
-          copyBtn.classList.remove('is-copied');
-          if (defaultEl) defaultEl.hidden = false;
-          if (copiedEl) copiedEl.hidden = true;
-        }, 2000);
-      } catch {}
-      return;
+  function reportCopy(button: HTMLButtonElement, ok: boolean) {
+    const status = button.nextElementSibling as HTMLElement | null;
+    const prevTimer = copyTimers.get(button);
+    if (prevTimer) window.clearTimeout(prevTimer);
+
+    button.removeAttribute('data-copied');
+    button.removeAttribute('data-failed');
+
+    let message = ok ? 'Copied' : 'Copy failed';
+    if (message === lastCopyMessage) message += '\u00A0';
+    lastCopyMessage = message;
+
+    if (status) status.textContent = '';
+    void button.offsetWidth;
+    button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+    if (status) {
+      requestAnimationFrame(() => {
+        status.textContent = message;
+      });
     }
 
+    copyTimers.set(
+      button,
+      window.setTimeout(() => {
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+        if (status) status.textContent = '';
+      }, 2000),
+    );
+  }
+
+  async function copyBibtex(button: HTMLButtonElement, target: Element) {
+    const text = target.textContent?.trim();
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      reportCopy(button, true);
+    } catch {
+      reportCopy(button, false);
+    }
+  }
+
+  document.addEventListener(
+    'command',
+    (event) => {
+      const cmdEvent = event as Event & {
+        command?: string;
+        source?: HTMLElement | null;
+      };
+      if (cmdEvent.command !== '--copy') return;
+      const button = cmdEvent.source?.closest<HTMLButtonElement>('.bibtex-copy-btn');
+      if (button && cmdEvent.target instanceof Element) {
+        copyBibtex(button, cmdEvent.target);
+      }
+    },
+    true,
+  );
+
+  if (!('CommandEvent' in window)) {
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented) return;
+      const button = (event.target as HTMLElement | null)?.closest<HTMLButtonElement>(
+        'button[command="--copy"].bibtex-copy-btn',
+      );
+      if (!button) return;
+      const targetId = button.getAttribute('commandfor');
+      const target = targetId ? document.getElementById(targetId) : null;
+      if (target) copyBibtex(button, target);
+    });
+  }
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement | null;
     const btn = target?.closest<HTMLButtonElement>('.pub-toggle-btn');
     if (!btn) return;
 

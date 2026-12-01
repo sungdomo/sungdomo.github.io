@@ -27,7 +27,7 @@ const personJsonLd = {
   familyName: profile.lastName,
   jobTitle: profile.headline,
   description: profile.tagline,
-  email: `mailto:${profile.email}`,
+  email: [`mailto:${profile.workEmail}`, `mailto:${profile.email}`],
   url: new URL('/', siteOrigin).toString(),
   image: ogImageUrl,
   worksFor: profile.currentAffiliations.map((aff) => ({
@@ -72,6 +72,7 @@ const navItems = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="text-scale" content="scale" />
     <!-- Declare support for both light and dark themes -->
     <meta name="color-scheme" content="light dark" />
     <script is:inline>
@@ -116,41 +117,57 @@ const navItems = [
     />
     <!-- Block rendering until #main-content is parsed for consistent cross-document view transitions -->
     <link rel="expect" href="#main-content" blocking="render" />
+    <script type="speculationrules">
+      {
+        "prefetch": [{
+          "where": { "href_matches": "/*" },
+          "eagerness": "eager"
+        }],
+        "prerender": [{
+          "where": { "href_matches": "/*" },
+          "eagerness": "moderate"
+        }]
+      }
+    </script>
   </head>
   <body>
+    <div id="top" class="scroll-sentinel" aria-hidden="true"></div>
     <header class="site-header">
-      <div class="container header-inner">
-        <a href="/" class="brand-link">
-          <span class="brand-dot" aria-hidden="true"></span>
-          <span>{profile.name}</span>
-        </a>
-        <div class="nav-controls">
-          <nav aria-label="Primary">
-            <ul class="nav-links">
-              {navItems.map((item) => (
-                <li>
-                  <a
-                    href={item.href}
-                    class="nav-link"
-                    aria-current={normalizedPath === item.href ? 'page' : undefined}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <button type="button" class="theme-toggle" id="theme-toggle" title="Toggle color scheme">
-            <span class="option-dark">
-              <Icon name="moon" size={16} />
-              <span class="sr-only">Switch to dark theme</span>
-            </span>
-            <span class="option-light">
-              <Icon name="sun" size={16} />
-              <span class="sr-only">Switch to light theme</span>
-            </span>
-          </button>
+      <div class="header-bar">
+        <div class="container header-inner">
+          <a href="/" class="brand-link">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span>{profile.name}</span>
+          </a>
+          <div class="nav-controls">
+            <nav aria-label="Primary">
+              <ul class="nav-links">
+                {navItems.map((item) => (
+                  <li>
+                    <a
+                      href={item.href}
+                      class="nav-link"
+                      aria-current={normalizedPath === item.href ? 'page' : undefined}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <button type="button" class="theme-toggle" id="theme-toggle" title="Toggle color scheme">
+              <span class="option-dark">
+                <Icon name="moon" size={16} />
+                <span class="sr-only">Switch to dark theme</span>
+              </span>
+              <span class="option-light">
+                <Icon name="sun" size={16} />
+                <span class="sr-only">Switch to light theme</span>
+              </span>
+            </button>
+          </div>
         </div>
+        <div class="scroll-progress" aria-hidden="true"></div>
       </div>
     </header>
 
@@ -164,6 +181,8 @@ const navItems = [
           &copy; {new Date().getFullYear()} {profile.name}. All rights reserved.
         </div>
         <div>
+          <a href={`mailto:${profile.workEmail}`}>{profile.workEmail}</a>
+          &nbsp;&middot;&nbsp;
           <a href={`mailto:${profile.email}`}>{profile.email}</a>
           &nbsp;&middot;&nbsp;
           <a href="https://github.com/sungdomo" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -174,6 +193,10 @@ const navItems = [
         </div>
       </div>
     </footer>
+
+    <a href="#top" class="back-to-top no-print" aria-label="Back to top">
+      <Icon name="arrow-up" size={18} />
+    </a>
 
     <script>
       const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
@@ -220,6 +243,33 @@ const navItems = [
       window.addEventListener('storage', (event) => {
         if (event.key === 'color-scheme') {
           applySchemeToMeta(event.newValue);
+        }
+      });
+
+      const backToTop = document.querySelector<HTMLAnchorElement>('.back-to-top');
+      const sentinel = document.querySelector<HTMLElement>('.scroll-sentinel');
+      const mainEl = document.getElementById('main-content');
+
+      if (!CSS.supports('container-type', 'scroll-state') && sentinel) {
+        const observer = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            document.documentElement.classList.toggle('is-scrolled', !entry.isIntersecting);
+          }
+        });
+        observer.observe(sentinel);
+      }
+
+      backToTop?.addEventListener('focusout', (event) => {
+        if (!event.relatedTarget && mainEl) {
+          mainEl.setAttribute('tabindex', '-1');
+          mainEl.focus({ preventScroll: true });
+          mainEl.addEventListener(
+            'blur',
+            () => {
+              mainEl.removeAttribute('tabindex');
+            },
+            { once: true },
+          );
         }
       });
     </script>
